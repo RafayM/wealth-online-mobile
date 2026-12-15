@@ -193,7 +193,6 @@ a{color:inherit}
 .row{border-top:1px solid var(--line)}
 .sec .row:last-child{border-bottom:1px solid var(--line)}
 .acc{width:100%;display:flex;align-items:flex-start;justify-content:space-between;text-align:left;min-height:72px;padding:11px 12px 10px 4px;background:#fff}
-.acc:hover{background:#fcfbf8}
 .acc .l{display:flex;gap:2px;align-items:flex-start}
 .acc .l svg{flex:none;transition:transform .2s ease}
 .acc[aria-expanded=true] .l svg{transform:rotate(90deg)}
@@ -202,16 +201,16 @@ a{color:inherit}
 .acc .r small{display:block;font-size:12px;line-height:14px}
 .acc .r b{display:block;font-family:var(--serif);font-weight:500;font-size:18px;line-height:26px;color:var(--gold);margin-top:8px}
 .acc .r b.bold{font-weight:700}
-.sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .26s ease;background:#faf9f6}
+.sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .26s ease;background:#fff}
 .sub.open{grid-template-rows:1fr}
 .sub>div{overflow:hidden;min-height:0}
 .sub ul{list-style:none;margin:0;padding:0}
-.sub li{display:flex;justify-content:space-between;gap:12px;padding:12px 12px 12px 36px;border-top:1px solid var(--line2);font-size:13px}
-.sub li .n{font-weight:500}
-.sub li .n span{display:block;font-size:11px;color:#666;margin-top:3px;font-weight:400}
-.sub li .v{text-align:right;font-variant-numeric:tabular-nums}
-.sub li .v b{display:block;font-weight:600}
-.sub li .v span{display:block;font-size:11px;color:#666;margin-top:3px}
+.sub li{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:68px;padding:10px 12px 10px 36px;border-top:1px solid var(--line);background:#fff}
+.sub li .n{min-width:0;font-size:14px;line-height:20px}
+.sub li .n .t{display:flex;gap:10px;font-weight:600;font-size:13px;color:#000}
+.sub li .n .t span:first-child{max-width:168px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sub li .n .h{display:block;letter-spacing:.06em;margin-top:6px;color:#222}
+.sub li .v{font-family:var(--serif);flex:none;font-weight:600;font-size:19px;color:#333;white-space:nowrap;font-variant-numeric:lining-nums}
 .note{font-size:10px;color:#4a4f5a;text-align:center;padding:0 12px}
 </style>
 <div class="pb">
@@ -243,24 +242,24 @@ a{color:inherit}
   var CHEV='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#202020" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   var GROUPS={
     dep:[
-      {id:'chk',name:'Checking',items:[['Premier Checking','4821',2100000],['Household Operating','7712',1250500],['Trust Distribution','3390',900000],['Estate Expenses','0158',600000],['Travel & Leisure','6643',591000]]},
-      {id:'sav',name:'Saving',items:[['Reserve Savings','2204',3000000],['Tax Savings','8815',1741500],['Education Fund','5532',700000]]},
-      {id:'mm',name:'Money Market',items:[['Liquidity Reserve','1190',1800000],['Capital Preservation','4407',1300000],['Operating Reserve','6021',1000000],['Family Office','3358',800000],['Short-Term Holding','7746',541500]]},
-      {id:'cd',name:'Certificate Of Deposit',items:[['12-Month CD','9031',2000000,'Matures Mar 14, 2023'],['18-Month CD','2276',1500000,'Matures Aug 02, 2023'],['24-Month CD','5584',1000000,'Matures Jan 19, 2024'],['36-Month CD','8812',941500,'Matures Jun 30, 2025']]}
+      {name:'Checking',total:5441500,items:[['Personal Checking','4560','Harvest Tech',1210900.20],['Personal Interest Checking','4560','Harvest Tech',482576.98],['Standard Checking','4560','Harvest Tech',1723310.61],['Standard Checking','4560','Harvest Tech',136044.34],['Total Wealth Checking','8652','James Cowles 2019',2550310.42]]},
+      {name:'Saving',total:5441500,items:[['Reserve Savings','2204','Harvest Tech',3000000],['Tax Savings','8815','Harvest Tech',1741500],['Education Fund','5532','James Cowles 2019',700000]]},
+      {name:'Money Market',total:5441500,items:[['Liquidity Reserve','1190','Harvest Tech',1800000],['Capital Preservation','4407','Harvest Tech',1300000],['Operating Reserve','6021','Harvest Tech',1000000],['Family Office','3358','James Cowles 2019',800000],['Short-Term Holding','7746','James Cowles 2019',541500]]},
+      {name:'Certificate Of Deposit',total:5441500,items:[['12-Month CD','9031','Harvest Tech',2000000],['18-Month CD','2276','Harvest Tech',1500000],['24-Month CD','5584','James Cowles 2019',1000000],['36-Month CD','8812','James Cowles 2019',941500]]}
     ],
-    loan:[{id:'icl',name:'ICL',items:[['Investment Credit Line','6150',3441500],['Securities-Based Line','3027',2000000]]}],
-    mort:[{id:'mtg',name:'Mortgage',bold:true,items:[['Primary Residence','1043',45000000],['Vacation Property','7788',32860310.42],['Investment Property','2961',15000000]]}]
+    loan:[{name:'ICL',total:5441500,items:[['Investment Credit Line','6150','Harvest Tech',3441500],['Securities-Based Line','3027','James Cowles 2019',2000000]]}],
+    mort:[{name:'Mortgage',total:92860310.42,bold:true,items:[['Primary Residence','1043','James Cowles 2019',45000000],['Vacation Property','7788','James Cowles 2019',32860310.42],['Investment Property','2961','Harvest Tech',15000000]]}]
   };
   var ids=0;
   function build(key,host){
     var html='';
     GROUPS[key].forEach(function(g){
-      var total=g.items.reduce(function(a,i){return a+i[2]},0), n=++ids;
-      html+='<div class="row"><button class="acc" aria-expanded="false" aria-controls="sub'+n+'" data-g="'+n+'">'
+      var n=++ids;
+      html+='<div class="row"><button class="acc" aria-expanded="false" aria-controls="sub'+n+'">'
         +'<span class="l">'+CHEV+'<span class="nm">'+g.name+' ('+g.items.length+')</span></span>'
-        +'<span class="r"><small>Total Current Balance</small><b class="'+(g.bold?'bold':'')+'">'+money(total)+'</b></span></button>'
+        +'<span class="r"><small>Total Current Balance</small><b class="'+(g.bold?'bold':'')+'">'+money(g.total)+'</b></span></button>'
         +'<div class="sub" id="sub'+n+'"><div><ul>'
-        +g.items.map(function(i){return '<li><span class="n">'+i[0]+'<span>Account ••'+i[1]+'</span></span><span class="v"><b>'+money(i[2])+'</b><span>'+(i[3]||'Current balance')+'</span></span></li>'}).join('')
+        +g.items.map(function(i){return '<li><span class="n"><span class="t"><span>'+i[0]+'</span><span>*'+i[1]+'</span></span><span class="h">'+i[2]+'</span></span><span class="v">'+money(i[3])+'</span></li>'}).join('')
         +'</ul></div></div></div>';
     });
     host.innerHTML=html;
