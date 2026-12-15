@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wealth Online Mobile: Account Overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700;8..60,800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#000;--dark:#1f2120;--gold:#a29060;--yellow:#f7b500;--slate:#58595b;--page:#e6e9f0;--line:#d8d8d8;--line2:#e3e3e3;--serif:'Source Serif 4',Georgia,'Times New Roman',serif;--sans:'Inter','Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#cfd3dc;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid #0b57d0;outline-offset:2px}
+.phone{width:100%;max-width:400px;margin:0 auto;min-height:100vh;background:var(--page);position:relative;display:flex;flex-direction:column}
+@media(min-width:500px){.phone{margin:24px auto;min-height:844px;box-shadow:0 12px 40px rgba(0,0,0,.25)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="phone" id="app">
+
+<style>
+.hdr{height:48px;background:var(--dark);display:flex;align-items:center;padding:0 20px 0 12px;position:sticky;top:0;z-index:5}
+.hdr .menu{width:32px;height:32px;display:grid;place-items:center}
+.hdr .logo{margin-left:12px;display:flex;align-items:center;gap:6px;color:#fff;text-align:left}
+.hdr .logo svg{width:26px;height:20px}
+.hdr .logo .t1{font-family:var(--serif);font-weight:700;font-size:13px;letter-spacing:.06em;line-height:1}
+.hdr .logo .t2{font-size:6px;letter-spacing:.14em;line-height:1.2;margin-top:2px;text-transform:uppercase}
+.hdr .sp{flex:1}
+.hdr .ic{width:24px;height:24px;margin-left:16px;color:var(--gold)}
+</style>
+<header class="hdr">
+  <button class="menu" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <button class="logo" id="logo" aria-label="BNY Mellon Wealth Management">
+    <svg viewBox="0 0 26 20" aria-hidden="true"><path d="M1 14 16 3l3 3-9 6 12 1-3 4-8-1-9 1z" fill="#c9b27a"/></svg>
+    <span><span class="t1" style="display:block">BNY MELLON</span><span class="t2" style="display:block">Wealth Management</span></span>
+  </button>
+  <span class="sp"></span>
+  <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-label="Notifications"><path d="M12 22a2.2 2.2 0 0 0 2.2-2.2H9.8A2.2 2.2 0 0 0 12 22zm6-6.2V11a6 6 0 0 0-4.5-5.8V4.5a1.5 1.5 0 0 0-3 0v.7A6 6 0 0 0 6 11v4.8l-2 2v1h16v-1z"/></svg>
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-label="Folders" style="margin-left:16px"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.3l2 2.2h8.7A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></svg>
+</header>
+
+<main id="s-ao" aria-label="Account Overview">
+<style>.banner{background:#f6f6f8;position:relative;height:146px;overflow:hidden;text-align:center}
+.banner svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.banner .d{position:relative;font:700 9.3px/1 Helvetica,Arial,sans-serif;color:#555;padding-top:22px}
+.banner h1{position:relative;font-family:var(--serif);font-weight:800;font-size:17.6px;margin:14px 0 0;color:#000}
+.banner .lb{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);width:172px;height:36px;border:2px solid var(--gold);background:#fff;display:flex;gap:4px;align-items:center;justify-content:center;font-size:13px;letter-spacing:.02em;text-transform:uppercase;color:var(--slate)}
+
+.ao{padding:20px 12px 24px;display:flex;flex-direction:column;gap:20px}
+.card{background:#fff}
+.sumhd{display:flex;align-items:center;gap:8px;padding:16px 12px 6px 12px;position:relative}
+.back{width:32px;height:32px;display:grid;place-items:center;flex:none;color:#111}
+.sel{flex:1;display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 10px 0 12px;font-weight:600;font-size:18px;letter-spacing:.02em;text-align:left;border-bottom:1px solid transparent}
+.sel[aria-expanded=true]{background:#f1f1f3;border-bottom-color:#888}
+.sel svg{flex:none}
+.kebab{width:24px;height:32px;display:grid;place-items:center;flex:none}
+.panel{position:absolute;left:52px;right:36px;top:60px;z-index:10;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.28);max-height:330px;overflow-y:auto;padding:6px 0 4px;display:none}
+.panel.open{display:block}
+.panel::-webkit-scrollbar{width:8px}.panel::-webkit-scrollbar-thumb{background:#777;border-radius:4px}
+.panel .gh{font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;padding:14px 16px 6px;color:#111}
+.panel .gh:not(:first-child){border-top:1px solid #888;margin-top:6px}
+.panel .th{font-size:15px;font-weight:600;padding:8px 16px 4px;color:#222}
+.panel .it{display:flex;justify-content:space-between;width:100%;text-align:left;font-size:13px;padding:9px 40px 9px 30px;color:#222}
+.panel .it:hover,.panel .it[aria-selected=true]{background:#f3efe4}
+.kv{padding:0 12px 4px 20px}
+.kv .r{display:flex;justify-content:space-between;align-items:center;min-height:42px;font-size:15px}
+.kv .r span{color:#58595b}
+.kv .r b{font-weight:600;color:#333;display:flex;align-items:center;gap:8px}
+.kv .r b button{display:grid;place-items:center;color:var(--gold)}
+.kv hr{border:0;border-top:1px solid var(--line);margin:8px 0 4px}
+.det{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}
+.det.open{grid-template-rows:1fr}
+.det>div{overflow:hidden;min-height:0}
+.tdet{display:flex;gap:6px;align-items:center;justify-content:center;width:100%;height:46px;color:var(--gold);font-size:15px}
+.tdet svg{transition:transform .2s}
+.tdet[aria-expanded=true] svg{transform:rotate(180deg)}
+.idx{padding:18px 12px 20px 12px;position:relative}
+.idx h2{font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.25;margin:0 36px 14px 0;color:#58595b}
+.idx p{margin:0 0 18px;font-size:15px;line-height:1.35}
+.idx p a{color:var(--gold);font-weight:700;text-decoration:none}
+.idx .x{position:absolute;right:10px;top:16px;width:28px;height:28px;display:grid;place-items:center}
+.idx .act{border:1px solid var(--gold);height:44px;padding:0 20px;font-weight:600;font-size:16px;letter-spacing:.02em;text-transform:uppercase}
+.acthd{padding:18px 20px 0;min-height:0}
+.acthd h2{font-family:var(--serif);font-weight:700;font-size:22px;line-height:24px;margin:0;display:inline-block}
+.acthd h2::after{content:"";display:block;height:6px;background:var(--yellow);margin-top:6px}
+.actbar{border-top:1px solid var(--line);margin-top:14px;padding:16px 12px 18px}
+.cnt{position:relative;display:inline-flex;align-items:center;gap:10px;font-size:16px}
+.cntm{position:absolute;top:30px;left:0;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.25);z-index:5;display:none;min-width:130px}
+.cntm.open{display:block}
+.cntm button{display:block;width:100%;text-align:left;padding:9px 14px;font-size:14px}
+.cntm button:hover{background:#f3efe4}
+.srch{display:flex;gap:12px;align-items:center;margin-top:16px}
+.srch label{flex:1;display:flex;align-items:center;border-bottom:1px solid #222;height:32px;gap:6px}
+.srch input{flex:1;min-width:0;border:0;outline:0;background:none;font:italic 15px var(--sans)}
+.txs{border-top:1px solid var(--line);padding:0 12px 6px}
+.dg{border-bottom:1px solid var(--line);padding:14px 0 8px}
+.dg:last-child{border-bottom:1px solid var(--line)}
+.dg h3{margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.03em}
+.tx{display:flex;justify-content:space-between;align-items:flex-start;padding:8px 0 14px;font-size:15px}
+.tx .a{text-align:right}.tx .a b{display:block;font-weight:600}.tx .a span{display:block;font-size:14px;color:#58595b;margin-top:2px}
+.empty{padding:22px 0;font-size:14px;color:#58595b;text-align:center}
+</style>
+<div class="ao">
+  <section class="banner" aria-label="Account Overview">
+    <svg class="bg" viewBox="0 0 366 146" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#d6cfb9" stroke-width=".8" fill="none"><path d="M0 90 60 60 130 80 200 30 270 60 366 20M60 60 90 120 160 110 200 30M130 80 160 110 250 100 270 60M250 100 330 130 366 90M20 20 60 60M300 0 270 60"/></g><g fill="#c9b27a"><circle cx="60" cy="60" r="2"/><circle cx="130" cy="80" r="2"/><circle cx="200" cy="30" r="2"/><circle cx="270" cy="60" r="2"/><circle cx="160" cy="110" r="2"/><circle cx="90" cy="120" r="2"/><circle cx="250" cy="100" r="2"/><circle cx="330" cy="130" r="2"/><circle cx="20" cy="20" r="2"/></g></svg>
+    <div class="d">Wednesday, July 20, 2022 (ET)</div>
+    <h1>Account Overview</h1>
+    <button class="lb">Launch Banking <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></button>
+  </section>
+  <section class="card" aria-label="Account summary">
+    <div class="sumhd">
+      <a class="back" href="../private-banking/" aria-label="Back to Private Banking"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></a>
+      <button class="sel" id="sel" aria-haspopup="listbox" aria-expanded="false" aria-controls="panel"><span id="selName">James Cowles 2019</span><svg width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><path d="M0 0h14L7 8z" fill="#222"/></svg></button>
+      <button class="kebab" aria-label="More actions"><svg width="4" height="18" viewBox="0 0 4 18" aria-hidden="true"><circle cx="2" cy="2" r="2"/><circle cx="2" cy="9" r="2"/><circle cx="2" cy="16" r="2"/></svg></button>
+      <div class="panel" id="panel" role="listbox" aria-label="Choose an account"></div>
+    </div>
+    <div class="kv" id="kv1"></div>
+    <div class="det" id="det"><div><div class="kv" id="kv2" style="padding-top:0"></div></div></div>
+    <button class="tdet" id="tdet" aria-expanded="false" aria-controls="det"><span id="tdetT">Show Details</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+  </section>
+
+  <section class="card idx" id="idx" aria-label="Identity protection offer">
+    <button class="x" id="idxX" aria-label="Dismiss"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2.4" stroke-linecap="round"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+    <h2>Unlock Identity Theft and Privacy Protection Services for You and Your Family</h2>
+    <p>Activate Your Complimentary IDX Membership Today. <a href="#" onclick="return false">LEARN MORE</a></p>
+    <button class="act">Activate</button>
+  </section>
+
+  <section class="card" aria-label="Account Activity">
+    <div class="acthd"><h2>Account Activity</h2></div>
+    <div class="actbar">
+      <div class="cnt"><button id="cntB" aria-expanded="false" aria-controls="cntM" style="display:inline-flex;gap:10px;align-items:center;font-size:16px"><span id="cntT">50 Transactions</span><svg width="12" height="7" viewBox="0 0 14 8" aria-hidden="true"><path d="M0 0h14L7 8z" fill="#222"/></svg></button>
+        <div class="cntm" id="cntM"><button>10 Transactions</button><button>25 Transactions</button><button>50 Transactions</button><button>100 Transactions</button></div></div>
+      <div class="srch"><label><input id="q" placeholder="Search" aria-label="Search transactions"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></label>
+        <span aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"><path d="M3 4h18l-7 9v6l-4 2v-8z"/></svg></span></div>
+    </div>
+    <div class="txs" id="txs"></div>
+  </section>
+</div>
+</main>
+
+<footer style="margin-top:auto;background:var(--dark);color:#fff;text-align:center;font-size:10px;line-height:15px;padding:9px 8px;min-height:48px">
+  PRIVACY STATEMENT | TERMS OF USE | LEGAL AGREEMENT<br>©2020 THE BANK OF NEW YORK MELLON CORPORATION
+</footer>
+</div>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var money=function(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
+  /* Accounts mirror the dropdown in the design; balances other than James Cowles 2019 are illustrative */
+  var GROUPS=[
+    {g:'Checking',types:[
+      {t:'Personal Interest Checking',a:[['Harvest Tech','4560',1210900.20],['NewDay Hospital','5623',482576.98]]},
+      {t:'Standard Checking',a:[['WS Cowles 2016','3762',1723310.61],['E Cowles 2011 Dynasty','8012',136044.34]]},
+      {t:'Total Wealth Checking',a:[['James Cowles 2019','8652',2550310.42]]}]},
+    {g:'Savings',types:[{t:'Premier Savings',a:[['Harvest Tech','2204',3000000],['James Cowles Trust','8815',1741500],['Education Fund','5532',700000]]}]},
+    {g:'Money Market',types:[{t:'Prime Money Market',a:[['Harvest Tech','1190',1800000],['Capital Reserve','4407',1300000],['Operating Reserve','6021',1000000],['Family Office','3358',800000],['Short-Term Holding','7746',541500]]}]},
+    {g:'Certificate Of Deposit',types:[{t:'Fixed Term CD',a:[['12-Month CD','9031',2000000],['18-Month CD','2276',1500000],['24-Month CD','5584',1000000],['36-Month CD','8812',941500]]}]}
+  ];
+  var flat=[];GROUPS.forEach(function(G){G.types.forEach(function(T){T.a.forEach(function(A){flat.push({type:T.t,name:A[0],n:A[1],bal:A[2]})})})});
+  var cur=flat.filter(function(x){return x.n==='8652'})[0], shown=false;
+  var qa=(location.search.match(/[?&]a=(\d{4})/)||[])[1];
+  if(qa){var f=flat.filter(function(x){return x.n===qa})[0];if(f)cur=f}
+
+  function acctNumber(){return shown?'00123'+cur.n+'0':'*****'+cur.n}
+  var EYE='<svg width="26" height="18" viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 9s4.5-7 12-7 12 7 12 7-4.5 7-12 7S1 9 1 9z"/><circle cx="13" cy="9" r="3.5"/></svg>';
+  function renderKV(){
+    var r=function(l,v){return '<div class="r"><span>'+l+'</span><b>'+v+'</b></div>'};
+    $('kv1').innerHTML=r('Available Cash',money(cur.bal))+r('Current Balance',money(cur.bal))+r('Account Type',cur.type)
+      +'<div class="r"><span>Account Number</span><b>'+acctNumber()+'<button id="eye" aria-label="'+(shown?'Hide':'Show')+' account number" aria-pressed="'+shown+'">'+EYE+'</button></b></div>'
+      +r('ACH Routing Number','1234560789')+r('Annual Percentage Yield','3.50%')+r('Interest Rate','3.445%')+'<hr>';
+    $('kv2').innerHTML=r('Accrued Interest','$0.00')+r('YTD Interest','$100.00')+r('Prior Year Interest','$300.00')+r('Wire Routing Number','9876543210')+r('Swift Code','ZYX1234')+'<hr>';
+    $('eye').addEventListener('click',function(){shown=!shown;renderKV()});
+    $('selName').textContent=cur.name;
+  }
+  function renderPanel(){
+    var h='';
+    GROUPS.forEach(function(G){var c=0;G.types.forEach(function(T){c+=T.a.length});
+      h+='<div class="gh">'+G.g+' ('+c+')</div>';
+      G.types.forEach(function(T){h+='<div class="th">'+T.t+'</div>';
+        T.a.forEach(function(A){h+='<button class="it" role="option" data-n="'+A[1]+'" data-name="'+A[0]+'" aria-selected="'+(cur.n===A[1]&&cur.name===A[0])+'"><span>'+A[0]+'</span><span>*'+A[1]+'</span></button>'})})});
+    $('panel').innerHTML=h;
+  }
+  function setPanel(open){$('panel').classList.toggle('open',open);$('sel').setAttribute('aria-expanded',open)}
+  $('sel').addEventListener('click',function(e){e.stopPropagation();setPanel(!$('panel').classList.contains('open'))});
+  $('panel').addEventListener('click',function(e){var b=e.target.closest('.it');if(!b)return;
+    cur=flat.filter(function(x){return x.n===b.dataset.n&&x.name===b.dataset.name})[0];shown=false;renderKV();renderPanel();setPanel(false)});
+  $('tdet').addEventListener('click',function(){var o=$('tdet').getAttribute('aria-expanded')!=='true';$('tdet').setAttribute('aria-expanded',o);$('det').classList.toggle('open',o);$('tdetT').textContent=o?'Hide Details':'Show Details'});
+  $('idxX').addEventListener('click',function(){$('idx').hidden=true});
+
+  /* activity */
+  var DAYS=[['Jul 20, 2022',2],['Jul 19, 2022',1],['Jul 20, 2022',2],['Jul 20, 2022',2]];
+  function renderTx(){
+    var q=$('q').value.trim().toLowerCase(),h='';
+    DAYS.forEach(function(d){var rows='';for(var i=0;i<d[1];i++){var desc='CASH MGMT TRNSFR DR';if(q&&desc.toLowerCase().indexOf(q)<0&&d[0].toLowerCase().indexOf(q)<0)continue;
+      rows+='<div class="tx"><span>'+desc+'</span><span class="a"><b>$71,575.29</b><span>$2,550,310.42</span></span></div>'}
+      if(rows)h+='<div class="dg"><h3>'+d[0]+'</h3>'+rows+'</div>'});
+    $('txs').innerHTML=h||'<div class="empty">No transactions match your search.</div>';
+  }
+  $('q').addEventListener('input',renderTx);
+  $('cntB').addEventListener('click',function(e){e.stopPropagation();var o=!$('cntM').classList.contains('open');$('cntM').classList.toggle('open',o);$('cntB').setAttribute('aria-expanded',o)});
+  $('cntM').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$('cntT').textContent=b.textContent;$('cntM').classList.remove('open');$('cntB').setAttribute('aria-expanded','false')});
+  document.addEventListener('click',function(e){if(!e.target.closest('#panel'))setPanel(false);if(!e.target.closest('.cnt')){$('cntM').classList.remove('open');$('cntB').setAttribute('aria-expanded','false')}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){setPanel(false);$('cntM').classList.remove('open')}});
+  renderKV();renderPanel();renderTx();
+})();
+</script>
+</body>
+</html>
