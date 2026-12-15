@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wealth Online Mobile: Dashboard and Private Banking</title>
+<meta name="claude:search" content="Interactive mobile prototype of a private banking client portal with two screens: a dashboard with a collapsible Private Banking tile, and a Private Banking page with expandable deposit, loan and mortgage account groups. Tap the arrow beside Private Banking to move between screens. Styled in charcoal, gold and pale blue-gray; sample data only. Also known as a wealth management mobile banking mockup.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700;8..60,800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#000;--dark:#1f2120;--gold:#a29060;--yellow:#f7b500;--slate:#58595b;--page:#e6e9f0;--line:#d8d8d8;--line2:#e3e3e3;--serif:'Source Serif 4',Georgia,'Times New Roman',serif;--sans:'Inter','Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#cfd3dc;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid #0b57d0;outline-offset:2px}
+.phone{width:100%;max-width:390px;margin:0 auto;min-height:100vh;background:var(--page);position:relative;display:flex;flex-direction:column}
+@media(min-width:500px){.phone{margin:24px auto;min-height:844px;box-shadow:0 12px 40px rgba(0,0,0,.25)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hint{max-width:390px;margin:16px auto 0;padding:0 16px;font-size:12px;color:#4a4f5a;text-align:center}
+.hint b{font-weight:600}
+</style>
+</head>
+<body>
+<p class="hint"><b>Prototype.</b> Tap the arrow beside <b>Private Banking</b> to open the account page, or the chevrons to expand the tile, then tap any group to expand it. Tap the logo to come back. Sample data only.</p>
+<div class="phone" id="app">
+
+<style>
+.hdr{height:48px;background:var(--dark);display:flex;align-items:center;padding:0 20px 0 12px;position:sticky;top:0;z-index:5}
+.hdr .menu{width:32px;height:32px;display:grid;place-items:center}
+.hdr .logo{margin-left:12px;display:flex;align-items:center;gap:6px;color:#fff;text-align:left}
+.hdr .logo svg{width:26px;height:20px}
+.hdr .logo .t1{font-family:var(--serif);font-weight:700;font-size:13px;letter-spacing:.06em;line-height:1}
+.hdr .logo .t2{font-size:6px;letter-spacing:.14em;line-height:1.2;margin-top:2px;text-transform:uppercase}
+.hdr .sp{flex:1}
+.hdr .ic{width:24px;height:24px;margin-left:16px;color:var(--gold)}
+</style>
+<header class="hdr">
+  <button class="menu" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <button class="logo" id="logo" aria-label="BNY Mellon Wealth Management, go to dashboard">
+    <svg viewBox="0 0 26 20" aria-hidden="true"><path d="M1 14 16 3l3 3-9 6 12 1-3 4-8-1-9 1z" fill="#c9b27a"/></svg>
+    <span><span class="t1" style="display:block">BNY MELLON</span><span class="t2" style="display:block">Wealth Management</span></span>
+  </button>
+  <span class="sp"></span>
+  <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-label="Notifications"><path d="M12 22a2.2 2.2 0 0 0 2.2-2.2H9.8A2.2 2.2 0 0 0 12 22zm6-6.2V11a6 6 0 0 0-4.5-5.8V4.5a1.5 1.5 0 0 0-3 0v.7A6 6 0 0 0 6 11v4.8l-2 2v1h16v-1z"/></svg>
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-label="Folders" style="margin-left:16px"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.3l2 2.2h8.7A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></svg>
+</header>
+
+<!-- ============ SCREEN 1: DASHBOARD ============ -->
+<main id="s-dash" aria-label="Dashboard">
+<style>
+.tick{display:flex;gap:6px;padding:14px 12px 0;overflow-x:auto;background:var(--page);scroll-snap-type:x mandatory}
+.tick>div{flex:none;min-width:200px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15);padding:8px 10px;font-size:11px;line-height:1.3;scroll-snap-align:start;white-space:nowrap}
+.tick .dn{color:#d0021b}
+.tick .px{color:#222}
+.tick .nm{font-weight:500;margin-right:4px}
+.tick small{display:block;color:#888;font-size:10px;margin-top:2px}
+.greet{text-align:center;padding:18px 24px 6px}
+.greet .date{font-size:11px;color:#333;display:flex;gap:6px;align-items:center;justify-content:center}
+.greet h1{font-family:var(--serif);font-weight:700;font-size:20px;margin:10px 0 4px}
+.greet p{margin:0;font-size:12px;color:#333}
+.card{background:#fff;border:1px solid #e2e2e2;margin:16px 24px 0}
+.card .hd{display:flex;align-items:center;gap:10px;padding:0 11px;height:60px;border-bottom:1px solid var(--line2);font-size:16px}
+.card .hd .go{width:32px;height:24px;display:grid;place-items:center;color:#222}
+.card .hd .tg{margin-left:auto;width:30px;height:30px;display:grid;place-items:center;color:#222;border-radius:4px}
+.card .hd .tg:hover{background:#f1f1f1}
+.metric{padding:0 11px}
+.metric .m{border-bottom:1px solid var(--line2);padding:22px 0 14px;font-size:12px}
+.metric .m:last-child{border-bottom:0}
+.metric .m b{display:block;font-family:var(--serif);font-weight:800;font-size:24px;line-height:42px;margin-top:4px}
+.metric .m span.asof{display:block;font-size:11px;color:#444}
+.ps{border-bottom:1px solid var(--line2)}
+.ps:last-child{border-bottom:0}
+#pbCard.xp .ps{border-bottom:0}
+#pbCard .m{border:0}
+.tbl{list-style:none;margin:6px 0 0;padding:0;font-size:12px}
+.tbl li{display:flex;justify-content:space-between;align-items:center;min-height:42px;border-bottom:1px solid var(--line2);color:#222}
+.tbl li.th{min-height:34px;color:#555;border-bottom:0;font-size:12px}
+.tbl li span{color:#444}
+.tbl li b{font-weight:600;font-size:12px;color:#000}
+.tbl li:last-child{border-bottom:0}
+.seeall{display:block;margin:6px 0 18px auto;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.pbfoot{height:12px}
+.fold{display:grid;grid-template-rows:1fr;transition:grid-template-rows .28s ease}
+.fold>div{overflow:hidden;min-height:0}
+.fold.closed{grid-template-rows:0fr}
+.chart{margin:0 11px 18px;background:#f6f6f6;padding:6px 0}
+.btns{display:flex;gap:12px;padding:6px 11px 20px;justify-content:center}
+.ob{display:inline-flex;gap:6px;align-items:center;justify-content:center;border:2px solid var(--gold);background:#fff;height:36px;min-width:132px;padding:0 10px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--slate)}
+.link{margin:16px 24px 0;background:#fff;padding:20px 14px;border:1px solid #e2e2e2}
+.link h2{font-family:var(--serif);font-weight:700;font-size:17px;margin:0 0 10px}
+.link p{font-size:12px;line-height:1.5;margin:0 0 14px;color:#222}
+.link a.lm{color:var(--gold);font-weight:600;text-decoration:none}
+.link .ob{width:auto;min-width:145px;margin:2px 0 18px}
+.link .hide{font-size:12px;color:#222}
+.link .hide button{color:var(--gold);font-weight:600;text-transform:uppercase}
+.tabs{margin:26px 0 0;background:#fff;display:flex;font-size:10px;letter-spacing:.08em;font-weight:600}
+.tabs button{flex:1;height:34px;text-transform:uppercase;border-bottom:1px solid var(--line2);color:#444}
+.tabs button[aria-selected=true]{border-bottom:4px solid var(--yellow);color:#000}
+.acct{background:#fff;padding:18px 14px 20px;min-height:340px}
+.acct .sw{font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:14px}
+.acct .sw u{text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--gold)}
+.acct .srch{display:flex;gap:8px;align-items:center}
+.acct .srch label{flex:1;display:flex;align-items:center;border-bottom:1px solid #999;height:32px;gap:6px;font-size:12px;color:#666}
+.acct .srch input::placeholder{font-style:italic}
+.acct .srch input{flex:1;border:0;outline:0;font:inherit;background:none;min-width:0}
+.acct .srch .flt{width:32px;height:32px;border:1px solid #bbb;display:grid;place-items:center;color:#333}
+.nores{margin:28px 6px 0;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.25);display:flex;align-items:stretch;min-height:76px}
+.nores i{flex:none;width:50px;background:#1b3a8a;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px}
+.nores i::before{content:"i";width:22px;height:22px;border:2px solid #fff;border-radius:50%;display:grid;place-items:center;font-size:13px}
+.nores>div{padding:14px 14px}
+.nores b{font-family:var(--serif);font-size:16px;display:block;margin-bottom:6px}
+.nores span{font-size:12px;color:#333}
+.nores a{color:var(--gold);text-decoration:none}
+.fn{background:#fff;padding:14px 14px 24px 16px;font-size:12px;line-height:1.45;color:#222;border-top:1px solid var(--line2)}
+.fn ol{margin:0;padding-left:18px}.fn li{margin:0 0 6px}
+</style>
+<div class="tick" aria-label="Market indices"><div><span class="nm">NASDAQ</span> <span class="dn">-51.11 (0.43%)</span> <span class="px">11,909.04</span> <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 2h4l2 6 2-6h4L9 12H5z" fill="#d0021b"/></svg><small>Updated: 10:16AM</small></div><div><span class="nm">DJIA</span> <span class="dn">-197.83 (0.58%)</span> <span class="px">33,696.85</span><small>Updated: 10:16AM</small></div></div>
+
+<section class="greet">
+  <div class="date"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Wednesday, February 15, 2023</div>
+  <h1>Good morning, Rafay!</h1>
+  <p>Here is a quick look at your accounts.</p>
+</section>
+
+<section class="card" aria-label="Investment Portfolio">
+  <div class="hd"><span>Investment Portfolio</span>
+    <span class="go"><svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="#222" stroke-width="1.5"><path d="M0 7h24M18 1l6 6-6 6"/></svg></span>
+    <span class="tg" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2"><path d="M14 10l7-7M15 3h6v6M10 14l-7 7M9 21H3v-6"/></svg></span></div>
+  <div class="metric">
+    <div class="m"><span>Market Value (Feb 14, 2023)</span><b>$5,221,032.61</b></div>
+  </div>
+  <div class="metric" style="padding-top:0"><div class="m" style="border:0;padding-top:0"><span>YTD Change in Investment Value (Feb 14, 2023)</span><b>$1,006.25</b></div></div>
+  <div class="chart"><svg viewBox="0 0 318 60" width="100%" height="60" role="img" aria-label="Portfolio value trend, mostly flat with two brief dips"><polyline fill="none" stroke="#1d4fa3" stroke-width="1.6" points="0,22 20,21 40,22 58,23 80,22 100,24 118,23 122,52 126,26 150,25 168,24 172,40 176,26 200,28 230,30 260,31 290,32 318,32"/></svg></div>
+</section>
+
+<section class="card" id="pbCard" aria-label="Private Banking">
+  <div class="hd"><span>Private Banking</span>
+    <button class="go" id="goPB" aria-label="Open Private Banking"><svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="#222" stroke-width="1.5"><path d="M0 7h24M18 1l6 6-6 6"/></svg></button>
+    <button class="tg" id="tgPB" aria-expanded="false" aria-controls="pbDetail1 pbDetail2 pbDetail3" aria-label="Expand Private Banking">
+      <svg id="tgIcon" width="16" height="22" viewBox="0 0 16 22" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l5-5 5 5M3 14l5 5 5-5"/></svg></button></div>
+  <div class="metric">
+    <div class="ps"><div class="m"><span>Deposits (Jul 20,2022)</span><b>$2,550,310.42</b></div><div class="fold closed" id="pbDetail1"><div><ul class="tbl"><li class="th"><span></span><span>Total Current Balance</span></li><li><span>Checking (5)</span><b>401,500.00</b></li><li><span>Saving (3)</span><b>401,500.00</b></li><li><span>Money Market (1)</span><b>401,500.00</b></li><li><span>Certificate of Deposit (3)</span><b>401,500.00</b></li></ul></div></div></div>
+    <div class="ps"><div class="m"><span>Loans</span><b>($52,988,48.00)</b></div><div class="fold closed" id="pbDetail2"><div><ul class="tbl"><li class="th"><span>Account Number</span><span>Current Balance</span></li><li><b>*9284</b><b class="w">($401,500.00)</b></li><li><b>*9284</b><b class="w">($401,500.00)</b></li><li><b>*9284</b><b class="w">($401,500.00)</b></li><li><b>*9284</b><b class="w">($401,500.00)</b></li></ul><button class="seeall" data-go="private-banking">See all</button></div></div></div>
+    <div class="ps"><div class="m"><span>Mortgages</span><b>$92,860,310.42</b></div><div class="fold closed" id="pbDetail3"><div><ul class="tbl"><li class="th"><span>Account Number</span><span>Current Balance</span></li><li><span>Checking (5)</span><b class="w">$401,500.00</b></li><li><span>Saving (3)</span><b class="w">$401,500.00</b></li><li><span>Money Market (1)</span><b class="w">$401,500.00</b></li><li><span>Certificate of Deposit (3)</span><b class="w">$401,500.00</b></li></ul><button class="seeall" data-go="private-banking">See all</button></div></div></div>
+  </div>
+</section>
+
+<section class="card" aria-label="Cash Management Access Account">
+  <div class="hd"><span>Cash Management Access Account</span>
+    <span class="go"><svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="#222" stroke-width="1.5"><path d="M0 7h24M18 1l6 6-6 6"/></svg></span></div>
+  <div class="metric"><div class="m" style="border:0"><span>Market Value</span><b>$867,724.55</b><span class="asof">As of Feb 14, 2023</span></div></div>
+  <div class="btns">
+    <button class="ob">Bill Pay <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></button>
+    <button class="ob">Transfers <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></button>
+  </div>
+</section>
+
+<section class="link" id="linkBanner" aria-label="Link external accounts">
+  <h2>Link Your External Accounts</h2>
+  <p>Get a complete view of your wealth from within BNY Mellon Wealth Online. <a class="lm" href="#dashboard" onclick="return false">LEARN MORE</a></p>
+  <button class="ob">Link Accounts</button>
+  <div class="hide">Don't want to see this any more? <button id="hideBanner">Hide banner</button></div>
+</section>
+
+<div class="tabs" role="tablist"><button role="tab" aria-selected="true">Statements</button><button role="tab" aria-selected="false">Tax Documents</button></div>
+<section class="acct">
+  <div class="sw"><u>Accounts</u> <span style="color:#999">|</span> Consolidated Accounts</div>
+  <div class="srch"><label><input placeholder="Search by account name or number" aria-label="Search by account name or number"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2.4"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg></label>
+    <span class="flt" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2"><path d="M4 7h16M7 12h10M10 17h4"/></svg></span></div>
+  <div class="nores"><i aria-hidden="true"></i><div><b>No Results Found</b><span>For issues, please <a href="#dashboard" onclick="return false">contact support</a>.</span></div></div>
+</section>
+<div class="fn">
+  <ol><li>Loans, including lines of credit, are made by BNY Mellon, National Association ("BNY Mellon, N.A."). If secured, such loans are collateralized by assets acceptable to BNY Mellon, N.A.</li>
+  <li>The Cash Management Access Account (CMAA) consists of two components: 1) a brokerage account offered by BNY Mellon Securities Corporation ("BNYMSC"), a registered broker dealer and member of FINRA and SIPC and carried by Pershing LLC ("Pershing"); and 2) a zero-balance non-interest bearing checking account offered by BNY Mellon, N.A.</li></ol>
+</div>
+</main>
+
+<!-- ============ SCREEN 2: PRIVATE BANKING ============ -->
+<main id="s-pb" aria-label="Private Banking" hidden>
+<style>
+.pb{padding:20px 12px 24px;display:flex;flex-direction:column;gap:20px}
+.banner{background:#f6f6f8;position:relative;height:146px;overflow:hidden;text-align:center}
+.banner svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.banner .d{position:relative;font:700 9.3px/1 Helvetica,Arial,sans-serif;color:#555;padding-top:22px}
+.banner h1{position:relative;font-family:var(--serif);font-weight:800;font-size:17.6px;margin:14px 0 0;color:#000}
+.banner .lb{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);width:172px;height:36px;border:2px solid var(--gold);background:#fff;display:flex;gap:4px;align-items:center;justify-content:center;font-size:13px;letter-spacing:.02em;text-transform:uppercase;color:var(--slate)}
+.sec{background:#fff}
+.sec .sh{padding:18px 20px 0;display:flex;align-items:flex-start;justify-content:space-between;min-height:75px}
+.sec h2{font-family:var(--serif);font-weight:700;font-size:18px;line-height:20px;margin:0}
+.sec h2::after{content:"";display:block;width:139px;height:6px;background:var(--yellow);margin-top:5px}
+.ea{height:24px;border:1px solid var(--gold);border-radius:2px;padding:0 16px;font-size:12px;background:#fff;margin-top:7px}
+.ea:hover{background:#faf7ef}
+.row{border-top:1px solid var(--line)}
+.sec .row:last-child{border-bottom:1px solid var(--line)}
+.acc{width:100%;display:flex;align-items:flex-start;justify-content:space-between;text-align:left;min-height:72px;padding:11px 12px 10px 4px;background:#fff}
+.acc:hover{background:#fcfbf8}
+.acc .l{display:flex;gap:2px;align-items:flex-start}
+.acc .l svg{flex:none;transition:transform .2s ease}
+.acc[aria-expanded=true] .l svg{transform:rotate(90deg)}
+.acc .nm{font-size:16px;letter-spacing:.5px;line-height:20px;padding-top:2px;max-width:150px}
+.acc .r{text-align:right;width:154px;padding-top:4px}
+.acc .r small{display:block;font-size:12px;line-height:14px}
+.acc .r b{display:block;font-family:var(--serif);font-weight:500;font-size:18px;line-height:26px;color:var(--gold);margin-top:8px}
+.acc .r b.bold{font-weight:700}
+.sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .26s ease;background:#faf9f6}
+.sub.open{grid-template-rows:1fr}
+.sub>div{overflow:hidden;min-height:0}
+.sub ul{list-style:none;margin:0;padding:0}
+.sub li{display:flex;justify-content:space-between;gap:12px;padding:12px 12px 12px 36px;border-top:1px solid var(--line2);font-size:13px}
+.sub li .n{font-weight:500}
+.sub li .n span{display:block;font-size:11px;color:#666;margin-top:3px;font-weight:400}
+.sub li .v{text-align:right;font-variant-numeric:tabular-nums}
+.sub li .v b{display:block;font-weight:600}
+.sub li .v span{display:block;font-size:11px;color:#666;margin-top:3px}
+.note{font-size:10px;color:#4a4f5a;text-align:center;padding:0 12px}
+</style>
+<div class="pb">
+  <section class="banner" aria-label="Private Banking">
+    <svg class="bg" viewBox="0 0 366 146" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#d6cfb9" stroke-width=".8" fill="none"><path d="M0 90 60 60 130 80 200 30 270 60 366 20M60 60 90 120 160 110 200 30M130 80 160 110 250 100 270 60M250 100 330 130 366 90M20 20 60 60M300 0 270 60"/></g><g fill="#c9b27a"><circle cx="60" cy="60" r="2"/><circle cx="130" cy="80" r="2"/><circle cx="200" cy="30" r="2"/><circle cx="270" cy="60" r="2"/><circle cx="160" cy="110" r="2"/><circle cx="90" cy="120" r="2"/><circle cx="250" cy="100" r="2"/><circle cx="330" cy="130" r="2"/><circle cx="20" cy="20" r="2"/></g></svg>
+    <div class="d">Wednesday, July 20, 2022 (ET)</div>
+    <h1>Private Banking</h1>
+    <button class="lb">Launch Banking <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></button>
+  </section>
+
+  <section class="sec" aria-labelledby="h-dep">
+    <div class="sh"><h2 id="h-dep">Deposit Accounts</h2><button class="ea" id="expandAll" data-state="collapsed">Expand All</button></div>
+    <div id="g-dep"></div>
+  </section>
+  <section class="sec" aria-labelledby="h-loan"><div class="sh"><h2 id="h-loan">Loans</h2></div><div id="g-loan"></div></section>
+  <section class="sec" aria-labelledby="h-mort"><div class="sh"><h2 id="h-mort">Mortgages</h2></div><div id="g-mort"></div></section>
+  <p class="note">Group totals match the design file. Individual account names and numbers inside each group are illustrative.</p>
+</div>
+</main>
+
+<footer style="margin-top:auto;background:var(--dark);color:#fff;text-align:center;font-size:10px;line-height:15px;padding:9px 8px;min-height:48px">
+  PRIVACY STATEMENT | TERMS OF USE | LEGAL AGREEMENT<br>©2020 THE BANK OF NEW YORK MELLON CORPORATION
+</footer>
+</div>
+
+<script>
+(function(){
+  var money=function(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
+  var CHEV='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#202020" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+  var GROUPS={
+    dep:[
+      {id:'chk',name:'Checking',items:[['Premier Checking','4821',2100000],['Household Operating','7712',1250500],['Trust Distribution','3390',900000],['Estate Expenses','0158',600000],['Travel & Leisure','6643',591000]]},
+      {id:'sav',name:'Saving',items:[['Reserve Savings','2204',3000000],['Tax Savings','8815',1741500],['Education Fund','5532',700000]]},
+      {id:'mm',name:'Money Market',items:[['Liquidity Reserve','1190',1800000],['Capital Preservation','4407',1300000],['Operating Reserve','6021',1000000],['Family Office','3358',800000],['Short-Term Holding','7746',541500]]},
+      {id:'cd',name:'Certificate Of Deposit',items:[['12-Month CD','9031',2000000,'Matures Mar 14, 2023'],['18-Month CD','2276',1500000,'Matures Aug 02, 2023'],['24-Month CD','5584',1000000,'Matures Jan 19, 2024'],['36-Month CD','8812',941500,'Matures Jun 30, 2025']]}
+    ],
+    loan:[{id:'icl',name:'ICL',items:[['Investment Credit Line','6150',3441500],['Securities-Based Line','3027',2000000]]}],
+    mort:[{id:'mtg',name:'Mortgage',bold:true,items:[['Primary Residence','1043',45000000],['Vacation Property','7788',32860310.42],['Investment Property','2961',15000000]]}]
+  };
+  var ids=0;
+  function build(key,host){
+    var html='';
+    GROUPS[key].forEach(function(g){
+      var total=g.items.reduce(function(a,i){return a+i[2]},0), n=++ids;
+      html+='<div class="row"><button class="acc" aria-expanded="false" aria-controls="sub'+n+'" data-g="'+n+'">'
+        +'<span class="l">'+CHEV+'<span class="nm">'+g.name+' ('+g.items.length+')</span></span>'
+        +'<span class="r"><small>Total Current Balance</small><b class="'+(g.bold?'bold':'')+'">'+money(total)+'</b></span></button>'
+        +'<div class="sub" id="sub'+n+'"><div><ul>'
+        +g.items.map(function(i){return '<li><span class="n">'+i[0]+'<span>Account ••'+i[1]+'</span></span><span class="v"><b>'+money(i[2])+'</b><span>'+(i[3]||'Current balance')+'</span></span></li>'}).join('')
+        +'</ul></div></div></div>';
+    });
+    host.innerHTML=html;
+  }
+  build('dep',document.getElementById('g-dep'));
+  build('loan',document.getElementById('g-loan'));
+  build('mort',document.getElementById('g-mort'));
+
+  var accs=[].slice.call(document.querySelectorAll('.acc'));
+  var depAccs=[].slice.call(document.querySelectorAll('#g-dep .acc'));
+  var ea=document.getElementById('expandAll');
+  function setAcc(b,open){b.setAttribute('aria-expanded',open?'true':'false');document.getElementById(b.getAttribute('aria-controls')).classList.toggle('open',open)}
+  function syncEA(){var all=depAccs.every(function(b){return b.getAttribute('aria-expanded')==='true'});ea.textContent=all?'Collapse All':'Expand All';ea.dataset.state=all?'expanded':'collapsed'}
+  accs.forEach(function(b){b.addEventListener('click',function(){setAcc(b,b.getAttribute('aria-expanded')!=='true');syncEA()})});
+  ea.addEventListener('click',function(){var open=ea.dataset.state!=='expanded';depAccs.forEach(function(b){setAcc(b,open)});syncEA()});
+
+  // dashboard Private Banking tile: expand breakdowns
+  var tg=document.getElementById('tgPB'),card=document.getElementById('pbCard'),icon=document.getElementById('tgIcon');
+  var details=['pbDetail1','pbDetail2','pbDetail3'].map(function(i){return document.getElementById(i)});
+  tg.addEventListener('click',function(){
+    var open=tg.getAttribute('aria-expanded')!=='true';
+    tg.setAttribute('aria-expanded',open);tg.setAttribute('aria-label',open?'Collapse Private Banking':'Expand Private Banking');
+    details.forEach(function(d){d.classList.toggle('closed',!open)});
+    card.classList.toggle('xp',open);
+    icon.innerHTML=open?'<path d="M3 5l5 5 5-5M3 17l5-5 5 5"/>':'<path d="M3 8l5-5 5 5M3 14l5 5 5-5"/>';
+  });
+  [].slice.call(document.querySelectorAll('.seeall')).forEach(function(b){b.addEventListener('click',function(){go(b.dataset.go)})});
+  document.getElementById('hideBanner').addEventListener('click',function(){document.getElementById('linkBanner').hidden=true});
+
+  // routing
+  var dash=document.getElementById('s-dash'),pb=document.getElementById('s-pb');
+  function route(){var h=location.hash==='#private-banking';dash.hidden=h;pb.hidden=!h;window.scrollTo(0,0)}
+  function go(h){try{location.hash=h}catch(e){}route()}
+  document.getElementById('goPB').addEventListener('click',function(){go('private-banking')});
+  document.getElementById('logo').addEventListener('click',function(){go('dashboard')});
+  window.addEventListener('hashchange',route);route();
+})();
+</script>
+</body>
+</html>
