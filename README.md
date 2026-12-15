@@ -5,5 +5,6 @@ Interactive mobile prototypes for the BNY Mellon Wealth Online deposit experienc
 | Screen | Folder | Live URL |
 |---|---|---|
 | Landing page (dashboard + Private Banking) | `landing-page/` | https://rafaym.github.io/wealth-online-mobile/landing-page/ |
+| Private Banking landing page | `private-banking/` | https://rafaym.github.io/wealth-online-mobile/private-banking/ |
 
 All account names and numbers inside expanded groups are illustrative sample data.
